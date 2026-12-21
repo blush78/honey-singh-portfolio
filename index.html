@@ -5,160 +5,420 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Honey Singh | Portfolio</title>
+<meta name="description" content="Personal portfolio of Honey Singh, BCA student and aspiring web developer.">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-:root{--bg:#0b0715;--card:#191128;--purple:#bd91ff;--pink:#ff83d5;--white:#fff}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(100px);opacity:.2;z-index:-1}
-body:before{background:#873bff;top:10%;left:-120px}
-body:after{background:#ff4db8;bottom:5%;right:-120px}
-header{position:sticky;top:0;z-index:10;background:#0b0715eF;backdrop-filter:blur(15px);padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302044}
-.logo{font-size:23px;font-weight:bold;color:var(--purple)}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:14px;transition:.3s}
-nav a:hover{color:var(--pink)}
-section{padding:90px 9%;scroll-margin-top:60px}
-.hero{min-height:88vh;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.hero-content{max-width:600px}
-.eyebrow{color:var(--pink);letter-spacing:4px;font-size:13px}
-h1{font-size:clamp(40px,6vw,65px);line-height:1.15;margin:20px 0}
-h1 span{color:var(--purple)}
-.hero p,.about-text{color:#c8bdd7;line-height:1.9;font-size:16px}
-.profile-wrap{position:relative}
-.profile{width:270px;height:270px;border-radius:50%;object-fit:cover;border:4px solid var(--purple);box-shadow:0 0 35px #bd91ff70}
-.btn{display:inline-block;margin-top:25px;padding:13px 25px;border-radius:30px;background:linear-gradient(100deg,var(--purple),var(--pink));color:#160d22;text-decoration:none;font-weight:bold;transition:.3s}
-.btn:hover{transform:translateY(-4px);box-shadow:0 0 20px #ff83d577}
-h2{text-align:center;color:var(--purple);font-size:35px;margin-bottom:35px}
-.about-text{max-width:800px;margin:auto;text-align:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid #39264f;border-radius:18px;padding:25px;transition:.3s}
-.card:hover{transform:translateY(-8px);border-color:var(--pink);box-shadow:0 10px 30px #bd91ff20}
-.card h3{color:var(--pink);margin-bottom:12px}
-.card p{color:#c8bdd7;line-height:1.7}
-.skills{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-.skill{padding:13px 23px;border:1px solid #694b8e;background:#211632;border-radius:30px;color:#e6d8ff;transition:.3s}
-.skill:hover{background:#39224f;transform:scale(1.06)}
-.contact{text-align:center;color:#c8bdd7;line-height:2}
-.contact a{color:var(--pink);text-decoration:none}
-footer{text-align:center;padding:25px;border-top:1px solid #302044;color:#a99bb9}
-.reveal{opacity:0;transform:translateY(25px);transition:all .8s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
-@media(max-width:700px){
-header{flex-direction:column;gap:15px}
-nav{justify-content:center;gap:12px}
-nav a{font-size:12px}
-section{padding:65px 7%}
-.hero{justify-content:center;text-align:center}
-.profile{width:220px;height:220px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg: #121116;
+  --surface: #1c1920;
+  --text: #f2edf5;
+  --muted: #aaa2b1;
+  --accent: #c4a2e8;
+  --border: #332c39;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 23px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover,
+.link:hover {
+  color: var(--accent);
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 25px;
+}
+
+.hero {
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 75px 0;
+}
+
+.hero-content {
+  max-width: 570px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(43px, 7vw, 66px);
+  line-height: 1.2;
+  margin: 12px 0;
+  letter-spacing: -2px;
+}
+
+.hero h2 {
+  font-size: 18px;
+  font-weight: 400;
+  color: #d3c6df;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 470px;
+}
+
+.avatar {
+  width: 270px;
+  height: 300px;
+  flex-shrink: 0;
+  border-radius: 140px 140px 15px 15px;
+  overflow: hidden;
+  background: #27212d;
+  border: 1px solid var(--border);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.btn:hover {
+  background: var(--accent);
+  color: #17121c;
+}
+
+section {
+  padding: 48px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-number {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.section-title {
+  font-size: 27px;
+  margin: 7px 0 22px;
+}
+
+.about-text {
+  color: var(--muted);
+  max-width: 720px;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 22px;
+  font-size: 13px;
+  color: #d3c6df;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills span {
+  padding: 8px 15px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 4px;
+  color: #d3c6df;
+  font-size: 13px;
+}
+
+.project {
+  max-width: 650px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 7px;
+}
+
+.project h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.project p,
+.certificate p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.link {
+  display: inline-block;
+  color: var(--accent);
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.certificate {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  max-width: 600px;
+}
+
+.certificate h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.contact-text {
+  color: var(--muted);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 20px;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width: 700px) {
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 55px 0;
+    gap: 30px;
+  }
+
+  .hero p {
+    margin: auto;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .avatar {
+    width: 220px;
+    height: 245px;
+  }
+
+  section {
+    padding: 38px 0;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<div class="logo">Honey Singh ♡</div>
 <nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#certificates">Certificates</a>
-<a href="#education">Education</a>
-<a href="#contact">Contact</a>
+  <div class="logo">Honey Singh.</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </div>
 </nav>
+
+<main>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">HELLO, I'M</div>
+    <h1>Honey Singh.</h1>
+    <h2>BCA Student | Learning Web Development</h2>
+    <p>
+      I'm a student interested in web development.
+      I enjoy learning new things, practising my skills
+      and creating simple websites as I grow.
+    </p>
+
+    <div class="buttons">
+      <a class="btn" href="#projects">View My Work</a>
+      <a class="btn" href="#contact">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="avatar">
+    <img src="honey-avatar.png" alt="Honey Singh cartoon portrait">
+  </div>
 </header>
 
-<section class="hero" id="home">
-<div class="hero-content reveal">
-<div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
-<h1>Hello, I'm <span>Honey Singh</span></h1>
-<p class="typing">Aspiring Web Developer | BCA Student</p>
-<p>I love turning ideas into beautiful digital experiences. I'm learning web development and exploring creative ways to build for the web.</p>
-<a class="btn" href="#about">Discover More ↓</a>
-</div>
-<div class="profile-wrap reveal">
-<img src="file_000000001b9882118c77c013d37ceb72.png" alt="Honey Singh" class="profile">
-</div>
+<section id="about">
+  <div class="section-number">01 / ABOUT</div>
+  <h2 class="section-title">A little about me.</h2>
+  <p class="about-text">
+    Hi, I'm Honey Singh, a BCA student at Vivekananda
+    College of Education, Aligarh. I'm interested in
+    technology and especially enjoy exploring web development.
+    I'm currently learning HTML and CSS and working on
+    improving my practical skills.
+  </p>
+
+  <div class="details">
+    <span>Education: BCA</span>
+    <span>Location: Aligarh, India</span>
+    <span>Languages: Hindi, English</span>
+  </div>
 </section>
 
-<section id="about" class="reveal">
-<h2>About Me</h2>
-<p class="about-text">Hi! I'm Honey Singh, a BCA student at Vivekananda College of Education. I'm an aspiring web developer passionate about HTML, CSS and technology. I enjoy learning new skills, creating websites and growing as a developer. I believe every small project is a new opportunity to learn something amazing.</p>
+<section id="skills">
+  <div class="section-number">02 / SKILLS</div>
+  <h2 class="section-title">Things I'm learning.</h2>
+
+  <div class="skills">
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>Web Development</span>
+    <span>GitHub</span>
+    <span>Communication</span>
+    <span>Anchoring</span>
+  </div>
 </section>
 
-<section id="skills" class="reveal">
-<h2>My Skills</h2>
-<div class="skills">
-<span class="skill">HTML</span>
-<span class="skill">CSS</span>
-<span class="skill">Web Development</span>
-<span class="skill">Computer Skills</span>
-<span class="skill">Communication</span>
-<span class="skill">Creative Thinking</span>
-</div>
+<section id="projects">
+  <div class="section-number">03 / PROJECTS</div>
+  <h2 class="section-title">My work.</h2>
+
+  <div class="project">
+    <h3>Personal Portfolio Website</h3>
+    <p>
+      A personal website made with HTML and CSS
+      to introduce myself, share my skills and
+      document my learning journey.
+    </p>
+    <a class="link" href="https://github.com/blush78"
+       target="_blank" rel="noopener noreferrer">
+      Visit my GitHub ↗
+    </a>
+  </div>
+
+  <p style="color:var(--muted); font-size:13px; margin-top:15px;">
+    More projects will be added as I keep learning.
+  </p>
 </section>
 
-<section id="projects" class="reveal">
-<h2>My Projects</h2>
-<div class="cards">
-<div class="card">
-<h3>Personal Portfolio Website</h3>
-<p>A responsive portfolio website designed using HTML and CSS to showcase my profile, skills and achievements.</p>
-</div>
-<div class="card">
-<h3>Web Development Practice</h3>
-<p>Exploring website layouts, styling and responsive design while continuously improving my coding skills.</p>
-</div>
-</div>
+<section id="certificates">
+  <div class="section-number">04 / CERTIFICATES</div>
+  <h2 class="section-title">Courses I've completed.</h2>
+
+  <div class="certificate">
+    <h3>Intro to HTML</h3>
+    <p>Simplilearn</p>
+  </div>
+
+  <div class="certificate">
+    <h3>Career Management</h3>
+    <p>IBM</p>
+  </div>
 </section>
 
-<section id="certificates" class="reveal">
-<h2>Certificates</h2>
-<div class="cards">
-<div class="card">
-<h3>Intro to HTML</h3>
-<p>Simplilearn</p>
-</div>
-<div class="card">
-<h3>Career Management</h3>
-<p>IBM</p>
-</div>
-</div>
+<section id="contact">
+  <div class="section-number">05 / CONTACT</div>
+  <h2 class="section-title">Let's connect.</h2>
+  <p class="contact-text">
+    Interested in connecting, learning or sharing ideas?
+    Find me here.
+  </p>
+
+  <div class="socials">
+    <a href="https://github.com/blush78"
+       target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+    <a href="https://www.linkedin.com/in/honey-singh-b180b7423/"
+       target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </div>
 </section>
 
-<section id="education" class="reveal">
-<h2>Education</h2>
-<div class="cards">
-<div class="card">
-<h3>Bachelor of Computer Applications</h3>
-<p>Vivekananda College of Education</p>
-<p>Currently pursuing</p>
-</div>
-</div>
-</section>
+</main>
 
-<section id="contact" class="reveal">
-<h2>Let's Connect</h2>
-<div class="contact">
-<p>Have an opportunity or want to connect? Feel free to reach out!</p>
-<p>LinkedIn: <a href="https://www.linkedin.com/in/honey-singh-b180b7423/" target="_blank">Connect with me</a></p>
-<p>GitHub: <a href="https://github.com/blush78" target="_blank">Visit my GitHub</a></p>
-</div>
-</section>
-
-<footer>Made with ♡ by Honey Singh</footer>
-
-<script>
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("show");
-}
-});
-},{threshold:0.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-</script>
+<footer>
+  © 2026 Honey Singh. Personal Portfolio.
+</footer>
 
 </body>
 </html>
+
 
