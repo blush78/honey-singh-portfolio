@@ -4,562 +4,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Honey Singh | Portfolio</title>
-
 <style>
-:root {
-  --purple: #8050c9;
-  --pink: #dc70b8;
-  --dark: #302052;
-  --glass: rgba(255,255,255,0.68);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-/* MIDNIGHT PURPLE THEME */
-
-body {
-  background: linear-gradient(135deg, #100b20, #211238, #321747);
-  background-size: 300% 300%;
-  color: #f5eaff;
-}
-
-header {
-  background: rgba(20, 12, 38, 0.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid #a77bce33;
-}
-
-.logo {
-  color: #d5a6ff;
-}
-
-nav a {
-  color: #eadbff;
-}
-
-nav a:hover {
-  color: #ff8bd6;
-}
-
-.tag {
-  color: #ff9cde;
-}
-
-h1 {
-  color: #ffffff;
-}
-
-h2 {
-  color: #d5a6ff;
-}
-
-.hero h2 {
-  color: #e8b5ff;
-}
-
-.hero p {
-  color: #e1d4f3;
-}
-
-.card {
-  background: rgba(54, 34, 78, 0.72);
-  border: 1px solid #c18bff44;
-  box-shadow: 0 8px 30px #00000035;
-  color: #f4eaff;
-}
-
-.card:hover {
-  border-color: #df91ff;
-  box-shadow: 0 12px 35px #a34bdb44;
-}
-
-.skill {
-  background: #302044;
-  color: #f5e6ff;
-  border: 1px solid #a77bce55;
-  box-shadow: 0 5px 20px #00000030;
-}
-
-.skill:hover {
-  background: linear-gradient(135deg, #563078, #733d87);
-  color: white;
-}
-
-.btn {
-  background: linear-gradient(90deg, #8245c9, #d34eaa);
-  box-shadow: 0 5px 22px #b34ad866;
-}
-
-footer {
-  background: #100b20;
-  color: #eadbff;
-  border-top: 1px solid #a77bce44;
-}
-
-.card a {
-  color: #ff9cde;
-}
-
-.profile-photo {
-  border-color: #d6a1ff;
-  box-shadow: 0 0 30px #a94debaa;
-}
-
-body {
-  font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg,#f8eaff,#fce8f5,#e9dcff);
-  background-size: 300% 300%;
-  animation: gradientMove 12s ease infinite;
-  color: var(--dark);
-  line-height: 1.7;
-  overflow-x: hidden;
-}
-
-@keyframes gradientMove {
-  0%,100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-/* Floating background */
-
-.bubble {
-  position: fixed;
-  width: 130px;
-  height: 130px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.25);
-  filter: blur(2px);
-  pointer-events: none;
-  z-index: -1;
-  animation: float 8s ease-in-out infinite;
-}
-
-.bubble.one { top: 20%; left: 5%; }
-.bubble.two { top: 60%; right: 5%; animation-delay: 2s; }
-.bubble.three { bottom: 5%; left: 40%; animation-delay: 4s; }
-
-@keyframes float {
-  0%,100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(-35px) translateX(15px); }
-}
-
-/* Header */
-
-header {
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: rgba(255,255,255,0.75);
-  backdrop-filter: blur(15px);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  box-shadow: 0 3px 20px #9c73c322;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: var(--purple);
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-nav a {
-  text-decoration: none;
-  color: #49316e;
-  font-size: 14px;
-  transition: 0.3s;
-}
-
-nav a:hover {
-  color: var(--pink);
-  transform: translateY(-3px);
-}
-
-/* Sections */
-
-section {
-  padding: 75px 8%;
-  scroll-margin-top: 75px;
-}
-
-.hero {
-  min-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.tag {
-  color: var(--pink);
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: clamp(42px, 9vw, 70px);
-  line-height: 1.15;
-  margin: 15px 0;
-}
-
-.gradient {
-  background: linear-gradient(90deg,#7542c8,#dc62b9);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero h2 {
-  font-size: 26px;
-  color: var(--purple);
-  margin: 8px 0;
-}
-
-.hero p {
-  font-size: 18px;
-  max-width: 550px;
-  margin: 15px 0 25px;
-}
-
-/* Profile image */
-
-.profile-photo {
-  width: 155px;
-  height: 155px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 5px solid white;
-  box-shadow: 0 0 25px #b77be6;
-  animation: photoFloat 4s ease-in-out infinite;
-}
-
-@keyframes photoFloat {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-/* Typing cursor */
-
-.cursor {
-  display: inline-block;
-  color: var(--pink);
-  animation: blink 0.8s infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-/* Buttons */
-
-.btn {
-  display: inline-block;
-  background: linear-gradient(90deg,#7542c8,#bd62c9);
-  color: white;
-  padding: 13px 26px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 6px 18px #9c64ca55;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  transform: translateY(-5px) scale(1.04);
-  box-shadow: 0 10px 25px #9c64ca77;
-}
-
-/* Cards */
-
-.card {
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  padding: 27px;
-  border: 1px solid white;
-  border-radius: 22px;
-  box-shadow: 0 8px 25px #a879c522;
-  margin-top: 18px;
-  transition: 0.4s;
-}
-
-.card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px #a879c544;
-}
-
-h2 {
-  font-size: 30px;
-  margin-bottom: 20px;
-  color: #663ca0;
-}
-
-/* Skills */
-
-.skills {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 16px;
-}
-
-.skill {
-  background: white;
-  border-radius: 16px;
-  padding: 22px;
-  text-align: center;
-  font-weight: bold;
-  transition: 0.35s;
-  box-shadow: 0 5px 15px #a879c522;
-}
-
-.skill:hover {
-  transform: translateY(-8px) rotate(-2deg);
-  background: linear-gradient(135deg,#fff,#f4e5ff);
-  color: var(--purple);
-}
-
-/* Scroll reveal */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Footer */
-
-footer {
-  text-align: center;
-  padding: 30px;
-  background: #302052;
-  color: white;
-}
-
-/* Mobile */
-
-@media(min-width:700px) {
-  .skills {
-    grid-template-columns: repeat(4,1fr);
-  }
-}
-
-@media(max-width:600px) {
-  header {
-    padding: 15px 5%;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 12px;
-  }
-
-  nav a { font-size: 12px; }
-
-  section { padding: 55px 6%; }
-
-  .hero { min-height: 75vh; }
-}
-
-/* Accessibility */
-
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--bg:#0b0715;--card:#191128;--purple:#bd91ff;--pink:#ff83d5;--white:#fff}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(100px);opacity:.2;z-index:-1}
+body:before{background:#873bff;top:10%;left:-120px}
+body:after{background:#ff4db8;bottom:5%;right:-120px}
+header{position:sticky;top:0;z-index:10;background:#0b0715eF;backdrop-filter:blur(15px);padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302044}
+.logo{font-size:23px;font-weight:bold;color:var(--purple)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px;transition:.3s}
+nav a:hover{color:var(--pink)}
+section{padding:90px 9%;scroll-margin-top:60px}
+.hero{min-height:88vh;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.hero-content{max-width:600px}
+.eyebrow{color:var(--pink);letter-spacing:4px;font-size:13px}
+h1{font-size:clamp(40px,6vw,65px);line-height:1.15;margin:20px 0}
+h1 span{color:var(--purple)}
+.hero p,.about-text{color:#c8bdd7;line-height:1.9;font-size:16px}
+.profile-wrap{position:relative}
+.profile{width:270px;height:270px;border-radius:50%;object-fit:cover;border:4px solid var(--purple);box-shadow:0 0 35px #bd91ff70}
+.btn{display:inline-block;margin-top:25px;padding:13px 25px;border-radius:30px;background:linear-gradient(100deg,var(--purple),var(--pink));color:#160d22;text-decoration:none;font-weight:bold;transition:.3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 20px #ff83d577}
+h2{text-align:center;color:var(--purple);font-size:35px;margin-bottom:35px}
+.about-text{max-width:800px;margin:auto;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid #39264f;border-radius:18px;padding:25px;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:var(--pink);box-shadow:0 10px 30px #bd91ff20}
+.card h3{color:var(--pink);margin-bottom:12px}
+.card p{color:#c8bdd7;line-height:1.7}
+.skills{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.skill{padding:13px 23px;border:1px solid #694b8e;background:#211632;border-radius:30px;color:#e6d8ff;transition:.3s}
+.skill:hover{background:#39224f;transform:scale(1.06)}
+.contact{text-align:center;color:#c8bdd7;line-height:2}
+.contact a{color:var(--pink);text-decoration:none}
+footer{text-align:center;padding:25px;border-top:1px solid #302044;color:#a99bb9}
+.reveal{opacity:0;transform:translateY(25px);transition:all .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:700px){
+header{flex-direction:column;gap:15px}
+nav{justify-content:center;gap:12px}
+nav a{font-size:12px}
+section{padding:65px 7%}
+.hero{justify-content:center;text-align:center}
+.profile{width:220px;height:220px}
 }
 </style>
 </head>
-
 <body>
 
-<div class="bubble one"></div>
-<div class="bubble two"></div>
-<div class="bubble three"></div>
-
 <header>
-  <div class="logo">Honey Singh ♡</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<div class="logo">Honey Singh ♡</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#certificates">Certificates</a>
+<a href="#education">Education</a>
+<a href="#contact">Contact</a>
+</nav>
 </header>
 
 <section class="hero" id="home">
-
-  <img src="file_000000001b9882118c77c013d37ceb72.png"
-       alt="Honey Singh"
-       class="profile-photo">
-
-  <span class="tag">WELCOME TO MY PORTFOLIO ✨</span>
-
-  <h1>Hello, I'm <br>
-  <span class="gradient">Honey Singh</span></h1>
-
-  <h2>
-    <span id="typing"></span><span class="cursor">|</span>
-  </h2>
-
-  <p>
-    BCA Student | HTML | CSS | Web Development
-    <br><br>
-    I love learning new technologies and creating
-    beautiful digital experiences.
-  </p>
-
-  <a href="#about" class="btn">Explore My Work →</a>
-
+<div class="hero-content reveal">
+<div class="eyebrow">WELCOME TO MY PORTFOLIO</div>
+<h1>Hello, I'm <span>Honey Singh</span></h1>
+<p class="typing">Aspiring Web Developer | BCA Student</p>
+<p>I love turning ideas into beautiful digital experiences. I'm learning web development and exploring creative ways to build for the web.</p>
+<a class="btn" href="#about">Discover More ↓</a>
+</div>
+<div class="profile-wrap reveal">
+<img src="honey-avatar.png" alt="Honey Singh" class="profile">
+</div>
 </section>
 
 <section id="about" class="reveal">
-  <div class="card">
-    <h2>About Me ♡</h2>
-    <p>
-      I am Honey Singh, a BCA student and aspiring
-      web developer. I am passionate about technology,
-      coding and learning new skills. I enjoy exploring
-      web development and improving my abilities.
-    </p>
-  </div>
+<h2>About Me</h2>
+<p class="about-text">Hi! I'm Honey Singh, a BCA student at Vivekananda College of Education. I'm an aspiring web developer passionate about HTML, CSS and technology. I enjoy learning new skills, creating websites and growing as a developer. I believe every small project is a new opportunity to learn something amazing.</p>
 </section>
 
 <section id="skills" class="reveal">
-  <h2>My Skills ✨</h2>
-  <div class="skills">
-    <div class="skill">🌐 HTML</div>
-    <div class="skill">🎨 CSS</div>
-    <div class="skill">💻 Computer Skills</div>
-    <div class="skill">⌨️ Web Development</div>
-  </div>
+<h2>My Skills</h2>
+<div class="skills">
+<span class="skill">HTML</span>
+<span class="skill">CSS</span>
+<span class="skill">Web Development</span>
+<span class="skill">Computer Skills</span>
+<span class="skill">Communication</span>
+<span class="skill">Creative Thinking</span>
+</div>
 </section>
 
 <section id="projects" class="reveal">
-  <h2>My Projects 💜</h2>
-  <div class="card">
-    <h3>Personal Portfolio Website</h3>
-    <p>My personal website built using HTML and CSS.</p>
-    <p>More web development projects coming soon!</p>
-  </div>
+<h2>My Projects</h2>
+<div class="cards">
+<div class="card">
+<h3>Personal Portfolio Website</h3>
+<p>A responsive portfolio website designed using HTML and CSS to showcase my profile, skills and achievements.</p>
+</div>
+<div class="card">
+<h3>Web Development Practice</h3>
+<p>Exploring website layouts, styling and responsive design while continuously improving my coding skills.</p>
+</div>
+</div>
 </section>
 
 <section id="certificates" class="reveal">
-  <h2>Certifications 🏆</h2>
-  <div class="card">
-    <p>✦ Intro to HTML – Simplilearn</p>
-    <p>✦ Career Management – IBM</p>
-  </div>
+<h2>Certificates</h2>
+<div class="cards">
+<div class="card">
+<h3>Intro to HTML</h3>
+<p>Simplilearn</p>
+</div>
+<div class="card">
+<h3>Career Management</h3>
+<p>IBM</p>
+</div>
+</div>
 </section>
 
 <section id="education" class="reveal">
-  <h2>Education 🎓</h2>
-  <div class="card">
-    <h3>Bachelor of Computer Applications (BCA)</h3>
-    <p>Vivekananda College of Education</p>
-  </div>
+<h2>Education</h2>
+<div class="cards">
+<div class="card">
+<h3>Bachelor of Computer Applications</h3>
+<p>Vivekananda College of Education</p>
+<p>Currently pursuing</p>
+</div>
+</div>
 </section>
 
 <section id="contact" class="reveal">
-  <h2>Let's Connect! 💌</h2>
-  <div class="card">
-    <p>Interested in learning and working on new projects.</p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/honey-singh-b180b7423/"
-       target="_blank" rel="noopener noreferrer">Visit my LinkedIn</a></p>
-    <p>GitHub: <a href="https://github.com/"
-       target="_blank" rel="noopener noreferrer">Visit GitHub</a></p>
-  </div>
+<h2>Let's Connect</h2>
+<div class="contact">
+<p>Have an opportunity or want to connect? Feel free to reach out!</p>
+<p>LinkedIn: <a href="https://www.linkedin.com/in/honey-singh-b180b7423/" target="_blank">Connect with me</a></p>
+<p>GitHub: <a href="https://github.com/blush78" target="_blank">Visit my GitHub</a></p>
+</div>
 </section>
 
-<footer>
-  Made with ♡ by Honey Singh
-  <br>
-  © 2026 All Rights Reserved
-</footer>
+<footer>Made with ♡ by Honey Singh</footer>
 
 <script>
-
-/* Typing animation */
-
-const words = [
-  "Aspiring Web Developer",
-  "BCA Student",
-  "Creative Learner"
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typeEffect() {
-  const current = words[wordIndex];
-  document.getElementById("typing").textContent =
-    current.substring(0, charIndex);
-
-  if (!deleting) {
-    charIndex++;
-    if (charIndex > current.length) {
-      deleting = true;
-      setTimeout(typeEffect, 1200);
-      return;
-    }
-  } else {
-    charIndex--;
-    if (charIndex < 0) {
-      charIndex = 0;
-      deleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-    }
-  }
-
-  setTimeout(typeEffect, deleting ? 55 : 100);
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
 }
-
-typeEffect();
-
-/* Scroll reveal */
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(section => {
-  observer.observe(section);
 });
-
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 </script>
 
 </body>
